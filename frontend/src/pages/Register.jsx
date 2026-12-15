@@ -80,7 +80,7 @@ export default function Register() {
 
           <div>
             <label className="block text-xs font-medium text-[#9699A8] mb-1.5">
-              Password (min 8 characters)
+              Password <span className="text-[#A78BFA]">(minimum 8 characters)</span>
             </label>
             <div className="relative">
               <Lock size={16} className="absolute left-3.5 top-3.5 text-[#9699A8]" />
