@@ -73,4 +73,16 @@ def create_app(config_class=Config):
     def health_check():
         return jsonify({"status": "ok", "service": "VitaSync API"}), 200
 
+    @app.errorhandler(404)
+    def not_found(_err):
+        return jsonify({"error": "Resource not found."}), 404
+
+    @app.errorhandler(413)
+    def payload_too_large(_err):
+        return jsonify({"error": "Uploaded file exceeds maximum allowed size."}), 413
+
+    @app.errorhandler(500)
+    def internal_error(_err):
+        return jsonify({"error": "Internal server error."}), 500
+
     return app
