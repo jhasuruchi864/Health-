@@ -5,17 +5,19 @@ import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
-
-function ModulePlaceholder({ title }) {
-  return (
-    <div className="glass-card rounded-2xl p-8">
-      <h2 className="text-2xl font-bold gradient-text mb-2">{title}</h2>
-      <p className="text-sm text-[#9699A8]">
-        Module shell ready. Full interactive UI &amp; API integration coming in Phase 4.
-      </p>
-    </div>
-  );
-}
+import Dashboard from "./pages/Dashboard";
+import Hydration from "./pages/Hydration";
+import Nutrition from "./pages/Nutrition";
+import Sleep from "./pages/Sleep";
+import Fitness from "./pages/Fitness";
+import WomensHealth from "./pages/WomensHealth";
+import MentalWellness from "./pages/MentalWellness";
+import Vitals from "./pages/Vitals";
+import Medications from "./pages/Medications";
+import MedicalVault from "./pages/MedicalVault";
+import AICompanion from "./pages/AICompanion";
+import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
 
 export default function App() {
   return (
@@ -34,19 +36,19 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<ModulePlaceholder title="Dashboard" />} />
-            <Route path="hydration" element={<ModulePlaceholder title="Hydration Tracker" />} />
-            <Route path="nutrition" element={<ModulePlaceholder title="Nutrition Tracker" />} />
-            <Route path="sleep" element={<ModulePlaceholder title="Sleep Tracker" />} />
-            <Route path="fitness" element={<ModulePlaceholder title="Fitness & Activity" />} />
-            <Route path="womens-health" element={<ModulePlaceholder title="Women's Health" />} />
-            <Route path="mental-wellness" element={<ModulePlaceholder title="Mental Wellness" />} />
-            <Route path="vitals" element={<ModulePlaceholder title="Body & Vitals" />} />
-            <Route path="medications" element={<ModulePlaceholder title="Medication & Reminders" />} />
-            <Route path="vault" element={<ModulePlaceholder title="Private Medical Vault" />} />
-            <Route path="ai-companion" element={<ModulePlaceholder title="AI Health Companion" />} />
-            <Route path="reports" element={<ModulePlaceholder title="Reports & Analytics" />} />
-            <Route path="settings" element={<ModulePlaceholder title="Profile & Settings" />} />
+            <Route index element={<Dashboard />} />
+            <Route path="hydration" element={<Hydration />} />
+            <Route path="nutrition" element={<Nutrition />} />
+            <Route path="sleep" element={<Sleep />} />
+            <Route path="fitness" element={<Fitness />} />
+            <Route path="womens-health" element={<WomensHealth />} />
+            <Route path="mental-wellness" element={<MentalWellness />} />
+            <Route path="vitals" element={<Vitals />} />
+            <Route path="medications" element={<Medications />} />
+            <Route path="vault" element={<MedicalVault />} />
+            <Route path="ai-companion" element={<AICompanion />} />
+            <Route path="reports" element={<Reports />} />
+            <Route path="settings" element={<Settings />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
