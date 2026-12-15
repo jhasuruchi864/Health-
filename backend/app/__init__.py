@@ -31,8 +31,36 @@ def create_app(config_class=Config):
 
     # Register blueprints
     from app.routes.auth import auth_bp
+    from app.routes.dashboard import dashboard_bp
+    from app.routes.water import water_bp
+    from app.routes.nutrition import nutrition_bp
+    from app.routes.sleep import sleep_bp
+    from app.routes.fitness import fitness_bp
+    from app.routes.womens_health import womens_health_bp
+    from app.routes.mental_wellness import mental_wellness_bp
+    from app.routes.vitals import vitals_bp
+    from app.routes.medications import medications_bp
+    from app.routes.planning import planning_bp
+    from app.routes.profile import profile_bp
+    from app.routes.vault import vault_bp
+    from app.routes.reports import reports_bp
+    from app.routes.ai_companion import ai_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
+    app.register_blueprint(water_bp, url_prefix="/api/water")
+    app.register_blueprint(nutrition_bp, url_prefix="/api/nutrition")
+    app.register_blueprint(sleep_bp, url_prefix="/api/sleep")
+    app.register_blueprint(fitness_bp, url_prefix="/api/fitness")
+    app.register_blueprint(womens_health_bp, url_prefix="/api/womens-health")
+    app.register_blueprint(mental_wellness_bp, url_prefix="/api/mental-wellness")
+    app.register_blueprint(vitals_bp, url_prefix="/api/vitals")
+    app.register_blueprint(medications_bp, url_prefix="/api/medications")
+    app.register_blueprint(planning_bp, url_prefix="/api/planning")
+    app.register_blueprint(profile_bp, url_prefix="/api/profile")
+    app.register_blueprint(vault_bp, url_prefix="/api/vault")
+    app.register_blueprint(reports_bp, url_prefix="/api/reports")
+    app.register_blueprint(ai_bp, url_prefix="/api/ai")
 
     @app.route("/api/health", methods=["GET"])
     def health_check():
