@@ -270,4 +270,9 @@ Invoke-RestMethod http://localhost:5000/api/health
 ## 15. Author & Project Information
 
 - **Project:** VitaSync — Personal AI Health & Wellness Tracker
-- **Branch:** `phase-1/backend-foundation`
+- **Branch:** `phase-6/deployment-polish`
+
+### Production Deployment (Docker Compose)
+```powershell
+docker compose up --build -d
+```
