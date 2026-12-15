@@ -62,6 +62,13 @@ def create_app(config_class=Config):
     app.register_blueprint(reports_bp, url_prefix="/api/reports")
     app.register_blueprint(ai_bp, url_prefix="/api/ai")
 
+    @app.after_request
+    def add_security_headers(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
+
     @app.route("/api/health", methods=["GET"])
     def health_check():
         return jsonify({"status": "ok", "service": "VitaSync API"}), 200
