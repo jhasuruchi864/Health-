@@ -70,6 +70,24 @@
 Health/
 ├── .gitignore
 ├── README.md
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── tailwind.config.js
+│   ├── vite.config.js
+│   └── src/
+│       ├── App.jsx
+│       ├── index.css
+│       ├── main.jsx
+│       ├── api/client.js
+│       ├── components/
+│       │   ├── Layout.jsx
+│       │   └── ProtectedRoute.jsx
+│       ├── context/AuthContext.jsx
+│       └── pages/
+│           ├── Login.jsx
+│           ├── Register.jsx
+│           └── ForgotPassword.jsx
 └── backend/
     ├── .env.example
     ├── config.py

@@ -1,0 +1,105 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Lock, Mail, ArrowRight } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+
+export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      await login(email, password);
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#101116] flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="w-full max-w-md glass-card rounded-2xl p-8"
+      >
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold gradient-text">VitaSync</h1>
+          <p className="text-sm text-[#9699A8] mt-2">
+            Sign in to your private health & wellness hub
+          </p>
+        </div>
+
+        {error && (
+          <div className="mb-4 p-3 rounded-xl bg-[#FB7185]/10 border border-[#FB7185]/30 text-[#FB7185] text-sm">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-medium text-[#9699A8] mb-1.5">Email</label>
+            <div className="relative">
+              <Mail size={16} className="absolute left-3.5 top-3.5 text-[#9699A8]" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full bg-[#151720] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#F5F5F7] focus:outline-none focus:border-[#A78BFA]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-[#9699A8] mb-1.5">Password</label>
+            <div className="relative">
+              <Lock size={16} className="absolute left-3.5 top-3.5 text-[#9699A8]" />
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full bg-[#151720] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#F5F5F7] focus:outline-none focus:border-[#A78BFA]"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <Link to="/forgot-password" className="text-xs text-[#38BDF8] hover:underline">
+              Forgot password?
+            </Link>
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#A78BFA] to-[#38BDF8] text-[#101116] font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
+          >
+            <span>{submitting ? "Signing in..." : "Sign In"}</span>
+            <ArrowRight size={16} />
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-[#9699A8]">
+          Don&apos;t have an account?{" "}
+          <Link to="/register" className="text-[#A78BFA] hover:underline font-medium">
+            Create one
+          </Link>
+        </p>
+      </motion.div>
+    </div>
+  );
+}
