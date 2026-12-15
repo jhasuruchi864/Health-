@@ -203,7 +203,7 @@ Copy `backend/.env.example` to `backend/.env` and configure:
 - **Body & Vitals:** `GET/POST /api/vitals`, `DELETE /api/vitals/<id>`
 - **Medications:** `GET/POST /api/medications`, `POST /api/medications/<id>/log`, `DELETE /api/medications/<id>`
 - **Planning:** `GET/POST /api/planning/goals`, `GET/POST /api/planning/reminders`, `GET /api/planning/notifications`
-- **Profile & Settings:** `GET/PUT /api/profile`, `DELETE /api/profile/account`
+- **Profile & Settings:** `GET/PUT /api/profile`, `GET /api/profile/export`, `DELETE /api/profile/account`
 - **Medical Vault:** `GET/POST /api/vault`, `GET /api/vault/<id>/download`, `DELETE /api/vault/<id>`
 - **Reports:** `GET /api/reports/summary`, `GET /api/reports/export/csv`
 - **AI Companion:** `POST /api/ai/chat`
@@ -270,7 +270,7 @@ Invoke-RestMethod http://localhost:5000/api/health
 ## 15. Author & Project Information
 
 - **Project:** VitaSync — Personal AI Health & Wellness Tracker
-- **Branch:** `phase-9/error-handling`
+- **Branch:** `phase-10/final-release`
 - **Security Headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` enforced on all API responses.
 - **CI/CD:** GitHub Actions (`.github/workflows/ci.yml`) runs backend `unittest` and frontend `vite build` on every push and PR.
 

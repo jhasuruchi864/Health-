@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from flask_login import login_required, current_user, logout_user
 
 from app.extensions import db
+from app.models import WaterLog, SleepLog, VitalRecord
 
 profile_bp = Blueprint("profile", __name__)
 
@@ -41,6 +42,31 @@ def update_profile():
 
     db.session.commit()
     return jsonify({"user": current_user.to_dict()}), 200
+
+
+@profile_bp.route("/export", methods=["GET"])
+@login_required
+def export_account_data():
+    water = [
+        {"amount_ml": w.amount_ml, "logged_at": w.logged_at.isoformat()}
+        for w in WaterLog.query.filter_by(user_id=current_user.id).all()
+    ]
+    sleep = [
+        {"log_date": s.log_date.isoformat(), "duration_minutes": s.duration_minutes}
+        for s in SleepLog.query.filter_by(user_id=current_user.id).all()
+    ]
+    vitals = [
+        {"vital_type": v.vital_type, "value_primary": v.value_primary, "unit": v.unit}
+        for v in VitalRecord.query.filter_by(user_id=current_user.id).all()
+    ]
+    return jsonify(
+        {
+            "user": current_user.to_dict(),
+            "water_logs": water,
+            "sleep_logs": sleep,
+            "vital_records": vitals,
+        }
+    ), 200
 
 
 @profile_bp.route("/account", methods=["DELETE"])
