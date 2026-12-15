@@ -270,7 +270,8 @@ Invoke-RestMethod http://localhost:5000/api/health
 ## 15. Author & Project Information
 
 - **Project:** VitaSync — Personal AI Health & Wellness Tracker
-- **Branch:** `phase-6/deployment-final`
+- **Branch:** `phase-7/ci-cd`
+- **CI/CD:** GitHub Actions (`.github/workflows/ci.yml`) runs backend `unittest` and frontend `vite build` on every push and PR.
 
 ### Production Deployment (Docker Compose)
 ```powershell
