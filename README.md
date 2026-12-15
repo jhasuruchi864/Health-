@@ -270,7 +270,8 @@ Invoke-RestMethod http://localhost:5000/api/health
 ## 15. Author & Project Information
 
 - **Project:** VitaSync — Personal AI Health & Wellness Tracker
-- **Branch:** `phase-7/ci-cd`
+- **Branch:** `phase-8/security-release`
+- **Security Headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` enforced on all API responses.
 - **CI/CD:** GitHub Actions (`.github/workflows/ci.yml`) runs backend `unittest` and frontend `vite build` on every push and PR.
 
 ### Production Deployment (Docker Compose)
