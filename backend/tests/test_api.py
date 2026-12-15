@@ -76,6 +76,28 @@ class VitaSyncAPITestCase(unittest.TestCase):
         del_res = self.client.delete(f"/api/water/{water_id}")
         self.assertEqual(del_res.status_code, 404)
 
+    def test_vitals_out_of_range_and_medications(self):
+        self._register_and_login("carol@example.com", "Carol")
+
+        # Out-of-range blood pressure
+        v_res = self.client.post(
+            "/api/vitals",
+            json={"vital_type": "bp", "value_primary": 150, "value_secondary": 95, "unit": "mmHg"},
+        )
+        self.assertEqual(v_res.status_code, 201)
+        self.assertTrue(v_res.get_json()["record"]["is_out_of_range"])
+
+        # Medication create + log taken
+        m_res = self.client.post(
+            "/api/medications",
+            json={"name": "Vitamin D", "dosage": "1000 IU", "frequency": "Daily"},
+        )
+        self.assertEqual(m_res.status_code, 201)
+        med_id = m_res.get_json()["medication"]["id"]
+
+        log_res = self.client.post(f"/api/medications/{med_id}/log", json={"status": "taken"})
+        self.assertEqual(log_res.status_code, 201)
+
 
 if __name__ == "__main__":
     unittest.main()
