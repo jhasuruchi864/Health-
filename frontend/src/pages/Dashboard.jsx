@@ -131,7 +131,11 @@ export default function Dashboard() {
             </ul>
           ) : (
             <p className="text-sm text-[#9699A8]">
-              Ask the AI Companion a question to generate personalized insights.
+              Ask the{" "}
+              <Link to="/ai-companion" className="text-[#A78BFA] hover:underline">
+                AI Companion
+              </Link>{" "}
+              a question to generate personalized insights.
             </p>
           )}
         </div>
